@@ -1,0 +1,75 @@
+# ---------------------------------------------------------
+# Unity .gitignore
+# Foldery generowane przez Unity, IDE i buildy Androida.
+# ---------------------------------------------------------
+
+# Katalogi generowane przez Unity
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+
+# Asset meta danych generowanych przez Unity Package Manager / Addressables
+/[Aa]ssets/[Aa]ddressable[Aa]ssets[Dd]ata/*/*.bin*
+/[Aa]ssets/[Ss]treamingAssets/aa.meta
+/[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Katalogi Asset Store (nie wersjonujemy pobranych paczek)
+/[Aa]ssets/AssetStoreTools*
+
+# Recorder / nagrania
+/[Rr]ecordings/
+
+# Autogenerowane pliki projektów IDE
+.vs/
+.vscode/
+.idea/
+.gradle/
+ExportedObj/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Rider
+/[Aa]ssets/Plugins/Editor/JetBrains*
+
+# Buildy Androida
+*.apk
+*.aab
+*.unitypackage
+*.app
+
+# Cache crashów Unity
+sysinfo.txt
+
+# Cache builda
+.consulo/
+*.stackdump
+
+# macOS / Windows śmieci systemowe
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+[Tt]humbs.db
+[Dd]esktop.ini
+
+# Pliki tymczasowe generowane podczas crashu Unity
+crashlytics-build.properties
