@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace PixelPhysics
 {
@@ -43,6 +43,18 @@ namespace PixelPhysics
 
         /// <summary>Gas: liczba kroków symulacji do zaniku. 0 = nieskończony.</summary>
         public ushort Lifetime;
+
+        /// <summary>
+        /// Powder: ziarno znika przy zetknięciu z cieczą zamiast w niej tonąć, oddając jej
+        /// swój pęd jako bryzg. Wyłączone przywraca zwykłe tonięcie (patrz Relocate).
+        /// </summary>
+        public bool DissolvesInLiquid;
+
+        /// <summary>
+        /// Liquid: jaka część prędkości uderzenia zamienia się w prędkość skierowaną w górę.
+        /// 0 = ciecz nie reaguje na uderzenia.
+        /// </summary>
+        public float SplashStrength;
     }
 
     public static class PixelMaterials
@@ -63,7 +75,7 @@ namespace PixelPhysics
             {
                 Name = "Sand", Behaviour = MaterialBehaviour.Powder,
                 Color = new Color32(194, 178, 128, 255), ColorJitter = 18,
-                Density = 3f, SlideRetention = 0.45f,
+                Density = 3f, SlideRetention = 0.45f, DissolvesInLiquid = true,
             },
             new PixelMaterialDef
             {
@@ -75,7 +87,7 @@ namespace PixelPhysics
             {
                 Name = "Water", Behaviour = MaterialBehaviour.Liquid,
                 Color = new Color32(46, 108, 200, 255), ColorJitter = 10,
-                Density = 1f, Dispersion = 5,
+                Density = 1f, Dispersion = 5, SplashStrength = 0.45f,
             },
             new PixelMaterialDef
             {

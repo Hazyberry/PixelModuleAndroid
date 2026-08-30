@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "unity-mcp": {
+      "command": "C:/Users/hakie/.unity/relay/relay_win.exe",
+      "args": [
+        "--mcp"
+      ]
+    }
+  }
+}

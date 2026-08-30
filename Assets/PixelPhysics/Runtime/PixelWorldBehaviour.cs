@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace PixelPhysics
 {
@@ -16,6 +16,9 @@ namespace PixelPhysics
         [Tooltip("Ile pikseli siatki przypada na jednostkę świata. Wyższa wartość = drobniejsze ziarno.")]
         [SerializeField, Min(1f)] private float pixelsPerUnit = 32f;
         [SerializeField] private uint seed = 12345u;
+        [Tooltip("Rysuje siatkę bez oświetlenia 2D — kolory materiałów trafiają na ekran 1:1. " +
+                 "Wyłącz tylko wtedy, gdy świat ma reagować na Light2D.")]
+        [SerializeField] private bool unlitRendering = true;
 
         [Header("Symulacja")]
         [Tooltip("Kroki symulacji na sekundę. Niezależne od klatkażu.")]
@@ -49,7 +52,7 @@ namespace PixelPhysics
 
             if (borderWalls) BuildBorder();
 
-            _renderer = new PixelWorldRenderer(_world, GetComponent<SpriteRenderer>(), pixelsPerUnit);
+            _renderer = new PixelWorldRenderer(_world, GetComponent<SpriteRenderer>(), pixelsPerUnit, unlitRendering);
         }
 
         private void BuildBorder()

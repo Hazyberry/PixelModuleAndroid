@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using UnityEngine;
 
 namespace PixelPhysics
@@ -14,11 +14,12 @@ namespace PixelPhysics
         private Texture2D _texture;
         private Color32[] _buffer;
         private Sprite _sprite;
+        private Material _material;
         private bool _dirtyUpload;
 
         public Texture2D Texture => _texture;
 
-        public PixelWorldRenderer(PixelWorld world, SpriteRenderer target, float pixelsPerUnit)
+        public PixelWorldRenderer(PixelWorld world, SpriteRenderer target, float pixelsPerUnit, bool unlit = true)
         {
             _world = world ?? throw new ArgumentNullException(nameof(world));
             _target = target ?? throw new ArgumentNullException(nameof(target));
@@ -47,7 +48,23 @@ namespace PixelPhysics
 
             _target.sprite = _sprite;
 
+            if (unlit) ApplyUnlitMaterial();
+
             Refresh(true);
+        }
+
+        /// <summary>
+        /// Podmienia materiał na wariant bez oświetlenia. Domyślny Sprite-Lit-Default przepuszcza
+        /// siatkę przez światła 2D, więc bez lampy obejmującej całą siatkę część pikseli gaśnie,
+        /// a te oświetlone i tak nie mają koloru zadanego przez materiał. Siatka niesie własne
+        /// kolory, więc lepiej ją rysować 1:1 — to też oszczędza przebiegi świateł na Androidzie.
+        /// </summary>
+        private void ApplyUnlitMaterial()
+        {
+            _material = PixelSpriteMaterials.CreateUnlit("PixelWorldUnlit");
+            if (_material == null) return;
+
+            _target.sharedMaterial = _material;
         }
 
         public void Refresh(bool full = false)
@@ -58,6 +75,7 @@ namespace PixelPhysics
                 {
                     if (!full && !_world.NeedsRedraw(cx, cy)) continue;
                     RedrawChunk(cx, cy);
+                    _world.ClearRedraw(cx, cy);
                     _dirtyUpload = true;
                 }
             }
@@ -110,9 +128,11 @@ namespace PixelPhysics
 
             DestroyAsset(_sprite);
             DestroyAsset(_texture);
+            DestroyAsset(_material);
 
             _sprite = null;
             _texture = null;
+            _material = null;
             _buffer = null;
         }
 
